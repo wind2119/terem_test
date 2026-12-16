@@ -1018,33 +1018,96 @@ ul { margin: 0; }
   margin-bottom: 8px;
 }
 
-/* ========================= 11. ПАРТНЁРЫ ========================= */
+/* ========================= 11. ПАРТНЁРЫ =========================
+   Тёмная секция-«полоса» с красным радиальным акцентом — визуальный
+   разрыв между светлыми блоками; белые плитки с векторными логотипами,
+   по умолчанию обесцвечены, на hover/focus — фирменные цвета + подъём. */
+.section--partners {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 340px at 85% -30%, rgba(153, 26, 18, 0.4), transparent 65%),
+    radial-gradient(700px 300px at 8% 130%, rgba(153, 26, 18, 0.22), transparent 60%),
+    #1C1C1E;
+  padding: 56px 0;
+}
+@media (min-width: 768px) {
+  .section--partners { padding: 68px 0; }
+}
+
+/* Заголовок на тёмном: белый + красная линия-акцент (контраст ≥ 4.5:1) */
+.section--partners .section__title {
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+.section--partners .section__title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 16px auto 0;
+  background: #C4211A;
+  border-radius: 2px;
+}
+
+.partners__lead {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  color: #C3C3C9;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .partners {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .partners__item {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 130px;
-  max-width: 210px;
-  min-height: 88px;
-  padding: 10px 14px;
-  background: #fff;
-  border: 1px solid #EFEFEF;
-  border-radius: var(--radius);
+  min-height: 100px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.partners__item img {
-  max-width: 100%;
-  max-height: 66px;
-  width: auto;
+.partners__item:hover,
+.partners__item:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.partners__logo {
+  display: block;
+  width: 100%;
+  max-width: 168px;
+  aspect-ratio: 180 / 72;
   height: auto;
+  margin-inline: auto;
+  filter: grayscale(1);
+  opacity: 0.72;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+.partners__item:hover .partners__logo,
+.partners__item:focus-within .partners__logo {
+  filter: none;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .partners { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+@media (min-width: 1024px) {
+  .partners { grid-template-columns: repeat(6, 1fr); }
+  .partners__item { padding: 14px; min-height: 96px; }
 }
 
 /* ========================= 12. ФОТОГРАФИИ ========================= */

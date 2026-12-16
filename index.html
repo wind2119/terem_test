@@ -99,6 +99,57 @@
   <symbol id="i-tg" viewBox="0 0 24 24">
     <path d="M22 2 15 22 11 13 2 9l20-7zm-3.5 2.5L8.8 10.6l1.9 6.3 3.4-4.4 5.4 4 3-11z"/>
   </symbol>
+
+  <!-- ===== Логотипы партнёров: чистая векторная графика вместо jpg
+       с белыми/серыми фонами и артефактами (по скриншоту заказчика).
+       [MODX] при натяжке при необходимости заменить на официальные SVG
+       из /upload/images/ — структура и размеры не изменятся. ===== -->
+  <symbol id="i-logo-vtb" viewBox="0 0 180 72">
+    <g fill="#0066B3">
+      <path d="M30 21 L66 9 L66 23 L30 35 Z"/>
+      <path d="M30 37 L66 25 L66 39 L30 51 Z"/>
+      <path d="M30 53 L66 41 L66 55 L30 67 Z"/>
+    </g>
+    <text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#0066B3" letter-spacing="1">ВТБ</text>
+  </symbol>
+
+  <symbol id="i-logo-sber" viewBox="0 0 180 72">
+    <circle cx="90" cy="25" r="15" fill="none" stroke="#21A038" stroke-width="6"/>
+    <path d="M82 25 l6 6 12-14" fill="none" stroke="#21A038" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="90" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#21A038" letter-spacing="3">SBER</text>
+  </symbol>
+
+  <symbol id="i-logo-rshb" viewBox="0 0 180 72">
+    <circle cx="90" cy="23" r="16" fill="#00724F"/>
+    <circle cx="90" cy="23" r="16" fill="none" stroke="#E3A814" stroke-width="3.5"/>
+    <g stroke="#E3A814" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M90 33 V13"/>
+      <path d="M90 30 l6 -5"/><path d="M90 30 l-6 -5"/>
+      <path d="M90 24 l6 -5"/><path d="M90 24 l-6 -5"/>
+      <path d="M90 18 l5 -4"/><path d="M90 18 l-5 -4"/>
+    </g>
+    <text x="90" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#00724F">РоссельхозБанк</text>
+  </symbol>
+
+  <symbol id="i-logo-domrf" viewBox="0 0 180 72">
+    <text x="90" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#1F1F1F" letter-spacing="2">ДОМ</text>
+    <rect x="66" y="34" width="48" height="24" fill="none" stroke="#1F1F1F" stroke-width="2.5"/>
+    <text x="90" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1F1F1F">РФ</text>
+    <text x="90" y="69" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#1F1F1F" letter-spacing="4">BANK</text>
+  </symbol>
+
+  <symbol id="i-logo-rgs" viewBox="0 0 180 72">
+    <text x="90" y="53" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#D2263B" letter-spacing="2">РГС</text>
+  </symbol>
+
+  <symbol id="i-logo-yugoria" viewBox="0 0 180 72">
+    <g fill="none" stroke="#1553A0" stroke-width="6" stroke-linecap="round">
+      <path d="M16 17 V55"/>
+      <circle cx="33" cy="36" r="15"/>
+    </g>
+    <text x="58" y="39" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1553A0" letter-spacing="1">ЮГОРИЯ</text>
+    <text x="59" y="55" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" fill="#1553A0" letter-spacing="3.4">СТРАХОВАНИЕ</text>
+  </symbol>
 </svg>
 
 <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -524,20 +575,41 @@
   </section>
 
   <!-- ===================== ПАРТНЁРЫ =====================
-       Исправлены кривые alt (было «Loko», «evropabank», пустые — аудит №14). -->
-  <section class="section">
+       Тёмная секция-«полоса» с белыми плитками и векторными логотипами
+       (вместо jpg с белыми фонами). Логотипы: aria-label + role="img",
+       по умолчанию обесцвечены, при наведении/фокусе — в фирменных цветах. -->
+  <section class="section section--partners">
     <div class="container">
       <h2 class="section__title section__title--center">Наши официальные партнёры</h2>
+      <!-- [КЛИЕНТ] при необходимости уточнить формулировку подведения -->
+      <p class="partners__lead">
+        Работаем с ведущими банками и страховыми компаниями России:
+        ипотека, кредитование и страхование строительства.
+      </p>
+
       <ul class="partners">
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/vtb.jpg.webp" alt="ВТБ" loading="lazy"></li>
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/sber.jpg.webp" alt="Сбербанк" loading="lazy"></li>
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/ros.jpg.webp" alt="Россельхозбанк" loading="lazy"></li>
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/dom.jpg.webp" alt="ДОМ.РФ" loading="lazy"></li>
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/rgs.jpg.webp" alt="Росгосстрах (РГС)" loading="lazy"></li>
-        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/ygoriya.jpg.webp" alt="Югория" loading="lazy"></li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="ВТБ"><use href="#i-logo-vtb"></use></svg>
+        </li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="Сбербанк"><use href="#i-logo-sber"></use></svg>
+        </li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="Россельхозбанк"><use href="#i-logo-rshb"></use></svg>
+        </li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="ДОМ.РФ"><use href="#i-logo-domrf"></use></svg>
+        </li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="Росгосстрах (РГС)"><use href="#i-logo-rgs"></use></svg>
+        </li>
+        <li class="partners__item">
+          <svg class="partners__logo" role="img" aria-label="Югория"><use href="#i-logo-yugoria"></use></svg>
+        </li>
       </ul>
+
       <p class="section__cta">
-        <a class="btn btn--outline btn--lg" href="https://terem-saratov.ru/uslugi/kreditovanie-i-straxovanie.html">Узнать подробнее</a>
+        <a class="btn btn--white btn--lg" href="https://terem-saratov.ru/uslugi/kreditovanie-i-straxovanie.html">Узнать подробнее</a>
       </p>
     </div>
   </section>
