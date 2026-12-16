@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!--
+    ============ АДАПТИВНОСТЬ (критично, аудит №1) ============
+    Было: <meta name="viewport" content="width=1280"> + min-width:1280px на body →
+    на мобильном (390×844) страница сжималась до zoom 0.30 и была нечитаемой.
+    Стало: стандартный адаптивный viewport, вся вёрстка fluid (см. assets/css/style.css).
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Строительство домов под ключ в Саратове – проекты и цены</title>
+  <meta name="description" content="Строительство домов под ключ в Саратове от профессионалов. Индивидуальные и типовые проекты загородных домов. Прозрачные цены и гарантия качества. Рассчитайте стоимость вашего дома прямо сейчас!">
+  <!-- [MODX] meta keywords больше не влияет на SEO — можно не переносить -->
+
+  <meta property="og:title" content="Строительство домов под ключ в Саратове – проекты и цены">
+  <meta property="og:description" content="Строительство домов под ключ в Саратове от профессионалов. Индивидуальные и типовые проекты загородных домов. Прозрачные цены и гарантия качества.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://terem-saratov.ru/">
+  <!-- [КЛИЕНТ] og:image: сейчас логотип; желательно фото объекта 1200×630 px -->
+  <meta property="og:image" content="https://terem-saratov.ru/assets/img/logotype.png.webp">
+  <meta property="og:site_name" content="Строительная компания Терем">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="theme-color" content="#991A12">
+
+  <!-- [MODX] верификации поисковиков (перенести как есть с текущего сайта) -->
+  <meta name="yandex-verification" content="685b2cf44a2e3e06">
+  <meta name="yandex-verification" content="912ade46794e2f2a">
+  <meta name="google-site-verification" content="_o7NAYSc_-dKkN4EuAxEzIPgUmJYf5dIg6L4oLVHnyA">
+
+  <!--
+    Шрифты: фирменный Cuprum + Verdana (как на текущем сайте).
+    Подключён Google Fonts (живой CDN) как рабочая замена сломанным внешним зависимостям.
+    [MODX] для продакшена можно self-host: положить woff2 в /assets/fonts/ и подключить
+    локальные @font-face вместо этой ссылки (см. style.css, блок «Шрифты»).
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cuprum:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    ============ СЧЁТЧИКИ И СКРИПТЫ (аудит №3) ============
+    Место под одну Яндекс.Метрику и один Google Analytics — грузим async, без дублей.
+    СОЗДАТЕЛЬ УДАЛИЛ (не подключать):
+      - izvonok.com, stats.lptracker.ru, qoopler.ru — висят и дают ERR_TIMED_OUT (~60 с до networkidle);
+      - Google Analytics ×3 (UA-96910566-1, UA-92411618-1, UA-93334886-1) + gtag — оставить один ID;
+      - FontAwesome 4.7 с cdnjs (сломанный integrity — все иконки пропадали) — заменён inline-SVG (см. спрайт внизу body).
+  -->
+  <!--
+  <script async src="https://yandex.ru/metrika/watch.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  -->
+</head>
+<body>
+
+<!-- ===================== SVG-СПРАЙТ ИКОНОК =====================
+     Вместо FontAwesome: чистые inline-SVG, ничего не грузится извне.
+     Использование: <svg class="icon"><use href="#i-phone"></use></svg> -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24">
+    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3 5.91 3 3 5.91 3 9.5 5.91 16 9.5 16 14c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+  </symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24">
+    <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59z"/>
+  </symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24">
+    <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6 1.59 1.59z"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24">
+    <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.42z"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 13.41 12z"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24">
+    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-1.41-1.41L12 4z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+  </symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+  </symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24">
+    <text x="12" y="16.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="currentColor">VK</text>
+  </symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24">
+    <text x="12" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor">OK</text>
+  </symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24">
+    <path d="M22 2 15 22 11 13 2 9l20-7zm-3.5 2.5L8.8 10.6l1.9 6.3 3.4-4.4 5.4 4 3-11z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+<!-- ===================== ШАПКА =====================
+     Правила для всех разделов: одна белая шапка, логотип-плашка #991A12,
+     телефоны/адрес справа, меню отдельной строкой, бургер до 1024px.
+     Шапка sticky — одинаково на главной и внутренних страницах. -->
+<header class="site-header">
+  <!-- Верхняя строка: логотип + контакты/действия -->
+  <div class="container header__row">
+    <a class="logo" href="https://terem-saratov.ru/" title="Строительная компания Терем">
+      <!-- [MODX] на проде — локальный путь /assets/img/logotype.png.webp -->
+      <img src="https://terem-saratov.ru/assets/img/logotype.png.webp"
+           alt="Строительная компания «Терем»" height="48">
+    </a>
+
+    <!-- Контакты верхней строки (десктоп) -->
+    <div class="header__contacts">
+      <div class="header__phones">
+        <a class="header__phone" href="tel:+78452601771">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>+7 (8452) 601-771</span>
+        </a>
+        <a class="header__phone" href="tel:+79873675604">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>+7 (987) 367-56-04</span>
+        </a>
+      </div>
+      <div class="header__info">
+        <p class="header__meta">
+          <svg class="icon" aria-hidden="true"><use href="#i-marker"></use></svg>
+          <span>г. Саратов, ул. Университетская, 65/73</span>
+        </p>
+        <p class="header__meta">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span>Пн–Пт: 10:00–18:00, Сб: 10:00–14:00, Вс — выходной</span>
+        </p>
+      </div>
+      <button type="button" class="btn btn--outline btn--sm" data-modal-open="callback-modal">Обратный звонок</button>
+      <button type="button" class="icon-btn" data-modal-open="search-modal" aria-label="Поиск по сайту">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      </button>
+    </div>
+
+    <!-- Мобильные действия -->
+    <a class="icon-btn header__call" href="tel:+78452601771" aria-label="Позвонить: +7 (8452) 601-771">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+    </a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="main-nav-wrap">
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+
+  <!-- Строка меню: до 1024px — сворачиваемая мобильная панель, дальше — обычная строка -->
+  <div class="header__nav-wrap" id="main-nav-wrap">
+    <div class="container">
+      <!-- Меню: одна копия на все устройства -->
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <ul class="main-nav__list">
+        <li><a href="https://terem-saratov.ru/" aria-current="page">Главная</a></li>
+        <li><a href="https://terem-saratov.ru/katalog/">Каталог</a></li>
+        <li class="has-sub">
+          <a class="has-sub__link" href="https://terem-saratov.ru/uslugi/">Услуги</a>
+          <button type="button" class="has-sub__toggle" aria-expanded="false" aria-controls="sub-uslugi">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            <span class="visually-hidden">Показать подменю «Услуги»</span>
+          </button>
+          <ul class="subnav" id="sub-uslugi">
+            <li><a href="https://terem-saratov.ru/uslugi/kreditovanie-i-straxovanie.html">Кредитование и страхование</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/stroitelstvo-bassejnov.html">Строительство бассейнов</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/blagoustrojstvo-uchastka.html">Благоустройство участка</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/oformlenie-zemli.html">Оформление земли</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/stroitelstvo-domov-iz-gazobetona.html">Строительство домов из газобетона</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/stroitelstvo-kirpichnyix-domov.html">Строительство кирпичных домов</a></li>
+            <li><a href="https://terem-saratov.ru/uslugi/dostrojka-i-rekonstrukcziya.html">Достройка и реконструкция</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a class="has-sub__link" href="https://terem-saratov.ru/o-kompanii.html">О компании</a>
+          <button type="button" class="has-sub__toggle" aria-expanded="false" aria-controls="sub-about">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+            <span class="visually-hidden">Показать подменю «О компании»</span>
+          </button>
+          <ul class="subnav" id="sub-about">
+            <li><a href="https://terem-saratov.ru/novosti/">Новости</a></li>
+            <li><a href="https://terem-saratov.ru/partneryi.html">Партнёры</a></li>
+            <li><a href="https://terem-saratov.ru/akczii/">Акции</a></li>
+            <li><a href="https://terem-saratov.ru/informacziya-po-stroitelstvu.html">Информация по строительству</a></li>
+            <li><a href="https://terem-saratov.ru/opisanie-texnologii-stroitelstva.html">Описание технологии строительства</a></li>
+          </ul>
+        </li>
+        <li><a href="https://terem-saratov.ru/otzyivyi.html">Отзывы</a></li>
+        <li><a href="https://terem-saratov.ru/kontaktyi.html">Контакты</a></li>
+        <li><a href="https://terem-saratov.ru/foto/">Фото</a></li>
+      </ul>
+
+      <!-- Контакты внутри мобильного меню (дублируют верхнюю строку, видимы только < 1024px) -->
+      <div class="main-nav__contacts">
+        <p class="header__meta">
+          <svg class="icon" aria-hidden="true"><use href="#i-marker"></use></svg>
+          <span>г. Саратов, ул. Университетская, 65/73</span>
+        </p>
+        <p class="header__meta">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <span>Пн–Пт: 10:00–18:00, Сб: 10:00–14:00, Вс — выходной</span>
+        </p>
+        <a class="header__phone header__phone--lg" href="tel:+78452601771">+7 (8452) 601-771</a>
+        <a class="header__phone header__phone--lg" href="tel:+79873675604">+7 (987) 367-56-04</a>
+        <button type="button" class="btn btn--primary" data-modal-open="callback-modal">Обратный звонок</button>
+        <button type="button" class="btn btn--outline" data-modal-open="search-modal">Поиск по сайту</button>
+      </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!--
+    ============ ИЕРАРХИЯ ЗАГОЛОВКОВ (аудит №7) ============
+    Ровно один H1 — в самом верху документа (бывший H1 SEO-блока, который стоял ПОСЛЕ H2).
+    Дальше везде H2 (секции) → H3 (карточки, новости, подзаголовки SEO).
+    H1 сделан визуально скрытым (.visually-hidden) — это стандартная практика:
+    текст читается скринридерами и поисковиками, но не дублирует визуальные заголовки секций.
+  -->
+  <h1 class="visually-hidden">Строительство домов под ключ в Саратове — проекты и цены от компании «Терем»</h1>
+
+  <!-- ===================== ПЕРВЫЙ ЭКРАН: баннер-слайдер =====================
+       3 слайда, без автопрокрутки (чтение не сбивается), стрелки и точки ≥ 44px,
+       aria-label на всех кнопках (аудит №5, №9).
+       Затемняющий градиент-скрим под текстом решает проблему контраста (аудит №5). -->
+  <section class="hero" aria-label="Главные предложения">
+    <div class="carousel carousel--hero" data-carousel>
+      <div class="carousel__viewport">
+        <ul class="carousel__track">
+
+          <!-- Слайд 1: белый текст поверх фото — добавлен тёмный скрим слева -->
+          <li class="carousel__slide is-active">
+            <img class="hero__img" src="https://terem-saratov.ru/assets/img/terem-bg-min1-1920.jpg" alt="" fetchpriority="high">
+            <div class="hero__scrim" aria-hidden="true"></div>
+            <div class="container hero__container">
+              <div class="hero__content">
+                <h2 class="hero__title">Частный дом — доступный каждому!</h2>
+                <p class="hero__subtitle">Доступные цены и высокое качество</p>
+                <div class="hero__actions">
+                  <a class="btn btn--white" href="https://terem-saratov.ru/katalog/">Перейти в каталог</a>
+                  <a class="btn btn--primary" href="#callback-modal" data-modal-open="callback-modal">Связаться с нами</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!--
+            Слайд 2 «Семейная ипотека»: был красный текст на светло-зелёном фоне (плохой контраст).
+            Решение: светлый скрим + тёмный текст (контраст ≥ 4.5:1), красный остаётся только на кнопке.
+          -->
+          <li class="carousel__slide hero__slide--light">
+            <img class="hero__img" src="https://terem-saratov.ru/assets/img/terem-bg-min2-1920.jpg" alt="" loading="lazy">
+            <div class="hero__scrim" aria-hidden="true"></div>
+            <div class="container hero__container">
+              <div class="hero__content">
+                <h2 class="hero__title">Стройте сейчас, платите потом.</h2>
+                <p class="hero__subtitle">Строительство по программе Семейной ипотеки</p>
+                <div class="hero__actions">
+                  <a class="btn btn--white" href="https://terem-saratov.ru/uslugi/kreditovanie-i-straxovanie.html">Узнать об ипотеке</a>
+                  <a class="btn btn--primary" href="#callback-modal" data-modal-open="callback-modal">Связаться с нами</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Слайд 3: CTA разные, как рекомендует аудит (не дублируем «Перейти в каталог») -->
+          <li class="carousel__slide">
+            <img class="hero__img" src="https://terem-saratov.ru/assets/img/terem-bg-min3-1920.jpg" alt="" loading="lazy">
+            <div class="hero__scrim" aria-hidden="true"></div>
+            <div class="container hero__container">
+              <div class="hero__content">
+                <h2 class="hero__title">Не жди мечту — создай ее!</h2>
+                <p class="hero__subtitle">Закажите проект и строй свой дом уже сегодня.</p>
+                <div class="hero__actions">
+                  <a class="btn btn--white" href="#quiz-modal" data-modal-open="quiz-modal">Заказать расчёт</a>
+                  <a class="btn btn--primary" href="https://terem-saratov.ru/katalog/">Перейти в каталог</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <button type="button" class="carousel__nav carousel__nav--prev" data-carousel-prev aria-label="Предыдущий слайд">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+      </button>
+      <button type="button" class="carousel__nav carousel__nav--next" data-carousel-next aria-label="Следующий слайд">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+      <div class="carousel__dots" data-carousel-dots role="group" aria-label="Переключение слайдов баннера"></div>
+    </div>
+  </section>
+
+  <!-- ===================== КАТАЛОГ: карточки категорий + квиз =====================
+       Сетка: 2 колонки от 768px (как на текущем сайте, карточка ~610px), 1 колонка на мобиле.
+       H2 секции + H3 в карточках (раньше H3 висели без родительского H2). -->
+  <section class="section section--categories">
+    <div class="container">
+      <h2 class="section__title">Каталог домов и бань</h2>
+
+      <div class="card-grid">
+        <article class="card">
+          <a class="card__media" href="https://terem-saratov.ru/katalog/karkasnie-doma/">
+            <img src="https://terem-saratov.ru/assets/cache/upload/house_karkas_300x280_79a.jpg.webp"
+                 alt="Каркасные дома" loading="lazy" width="300" height="280">
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="https://terem-saratov.ru/katalog/karkasnie-doma/">Каркасные дома</a></h3>
+            <p class="card__text">Строительство каркасных домов — это технология, проверенная временем: она позволяет возводить надежные конструкции, которые прослужат долгие годы.</p>
+          </div>
+        </article>
+
+        <!-- [КЛИЕНТ] раньше описание было пустым (<p></p>) — текст написан по смыслу сайта (FAQ, разделы «Каменные дома») -->
+        <article class="card">
+          <a class="card__media" href="https://terem-saratov.ru/katalog/kamennie-doma-doma/">
+            <img src="https://terem-saratov.ru/assets/cache/upload/house_stone_300x280_79a.jpg.webp"
+                 alt="Каменные дома" loading="lazy" width="300" height="280">
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="https://terem-saratov.ru/katalog/kamennie-doma-doma/">Каменные дома</a></h3>
+            <p class="card__text">Кирпичные и каменные дома — самый надежный и долговечный вариант: срок службы достигает 120–150 лет. Строим под ключ по типовым и индивидуальным проектам.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card__media" href="https://terem-saratov.ru/katalog/doma-iz-brusa/">
+            <img src="https://terem-saratov.ru/assets/cache/upload/images/categories/kl%20br%204_300x280_79a.jpg.webp"
+                 alt="Дома из клееного бруса" loading="lazy" width="300" height="280">
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="https://terem-saratov.ru/katalog/doma-iz-brusa/">Дома из клееного бруса</a></h3>
+            <p class="card__text">Деревянные дома, построенные из хорошо обработанной древесины, стоят веками. Преимущества древесины: высокая экологичность, постоянная влажность и воздухообмен, особый микроклимат внутри помещения.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card__media" href="https://terem-saratov.ru/katalog/bani/">
+            <img src="https://terem-saratov.ru/assets/cache/upload/images/catalog/sad-bani/bani/3x4/1_300x280_79a.jpg.webp"
+                 alt="Бани" loading="lazy" width="300" height="280">
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="https://terem-saratov.ru/katalog/bani/">Бани</a></h3>
+            <p class="card__text">Строительная компания «Терем» занимается строительством деревянных бань разных планировок — от эконома до класса люкс. Выполняем работы по типовым и индивидуальным проектам.</p>
+          </div>
+        </article>
+
+        <!-- [КЛИЕНТ] раньше описание было пустым — текст написан по разделу «Услуги» текущего сайта -->
+        <article class="card">
+          <a class="card__media" href="https://terem-saratov.ru/uslugi/">
+            <img src="https://terem-saratov.ru/assets/cache/upload/nashi_uslugi_300x280_79a.jpg.webp"
+                 alt="Услуги компании «Терем»" loading="lazy" width="300" height="280">
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="https://terem-saratov.ru/uslugi/">Наши услуги</a></h3>
+            <p class="card__text">Кредитование и страхование, строительство бассейнов и газобетонных домов, благоустройство участка, оформление земли, достройка и реконструкция — полный спектр услуг «под ключ».</p>
+          </div>
+        </article>
+
+        <!-- Баннер-квиз: открывает #quiz-modal -->
+        <button type="button" class="quiz-tile" data-modal-open="quiz-modal">
+          <span class="quiz-tile__title">Заказать расчёт</span>
+          <span class="quiz-tile__text">Укажите ваши пожелания, и мы пришлём вам расчёт строительства вашего объекта</span>
+          <span class="quiz-tile__arrow" aria-hidden="true">
+            <svg class="icon"><use href="#i-arrow-right"></use></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== АКЦИИ + НОВОСТИ ===================== -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="actions-news">
+        <!-- Левая колонка: слайдер акций -->
+        <div class="actions">
+          <h2 class="section__title section__title--flush">Акции и специальные предложения</h2>
+
+          <div class="carousel carousel--promo" data-carousel data-autoplay="7000">
+            <div class="carousel__viewport">
+              <ul class="carousel__track">
+
+                <!--
+                  ============ [КЛИЕНТ] АКТУАЛЬНАЯ АКЦИЯ ============
+                  Заменяет устаревший слайд с датой «с 01.04.2023» (аудит №4).
+                  Текст переписан в нейтральный «актуальный» вид; подставить от клиента:
+                    1) точные условия и сроки акции (строки ниже);
+                    2) ссылку «Узнать больше» — сейчас ведёт на раздел /akczii/;
+                    3) при необходимости — новую картинку (сейчас нейтральное фото без дат).
+                -->
+                <li class="carousel__slide is-active">
+                  <article class="promo">
+                    <div class="promo__media">
+                      <span class="promo__ribbon">Акция</span>
+                      <img src="https://terem-saratov.ru/assets/cache/upload/images/akcii/WhatsApp%20Image%202020-12-11%20at%2015.03.22_620x280_043.jpeg.webp"
+                           alt="Специальное предложение компании «Терем»" loading="lazy">
+                    </div>
+                    <div class="promo__body">
+                      <h3 class="promo__title">Зафиксируйте цену строительства</h3>
+                      <p class="promo__text">
+                        Планируете строительство дома? Не откладывайте на завтра: заключите договор сейчас
+                        и зафиксируйте стоимость работ и материалов на текущих условиях. Успейте оформить
+                        сделку на дом своей мечты по актуальной цене и начните стройку в любой удобный момент!
+                      </p>
+                      <p>
+                        <a class="btn btn--outline" href="https://terem-saratov.ru/akczii/">Узнать больше</a>
+                      </p>
+                    </div>
+                  </article>
+                </li>
+
+                <li class="carousel__slide">
+                  <article class="promo">
+                    <div class="promo__media">
+                      <span class="promo__ribbon">Акция</span>
+                      <img src="https://terem-saratov.ru/assets/cache/upload/images/akcii/raschetbesp_620x280_d9b.jpg.webp"
+                           alt="Бесплатный расчёт проекта" loading="lazy">
+                    </div>
+                    <div class="promo__body">
+                      <h3 class="promo__title">Рассчитаем ваш проект бесплатно за 1 день</h3>
+                      <p class="promo__text">
+                        Нашли проект, который вам понравился? Просто пришлите его нам — мы бесплатно
+                        рассчитаем его стоимость и предложим более выгодную цену в течение одного дня!
+                      </p>
+                      <p>
+                        <a class="btn btn--outline" href="https://terem-saratov.ru/akczii/rasschitaem-vash-proekt-besplatno-za-1-den.html">Узнать больше</a>
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Управление: красная панель, крупные точки (24px зона тапа) + стрелки.
+                 Автопрокрутка мягкая: 7 c, пауза при наведении/фокусе/скрытии вкладки,
+                 отключается при prefers-reduced-motion (аудит №9). -->
+            <div class="promo__controls">
+              <div class="carousel__dots carousel__dots--on-red" data-carousel-dots role="group" aria-label="Переключение акций"></div>
+              <div class="carousel__nav-group">
+                <button type="button" class="carousel__nav carousel__nav--sm carousel__nav--prev" data-carousel-prev aria-label="Предыдущая акция">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                </button>
+                <button type="button" class="carousel__nav carousel__nav--sm carousel__nav--next" data-carousel-next aria-label="Следующая акция">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: новости -->
+        <div class="news">
+          <div class="news__header">
+            <h2 class="section__title section__title--flush">Новости компании</h2>
+            <a class="btn btn--outline btn--sm" href="https://terem-saratov.ru/novosti/">Все новости</a>
+          </div>
+
+          <div class="news__list">
+            <article class="news__item">
+              <h3 class="news__title">
+                <a href="https://terem-saratov.ru/novosti/novost-2.html">Открыто представительство строительной компании «Терем» в г. Балаково</a>
+              </h3>
+              <p class="news__text">Строительная компания «Терем» расширяет свои границы и сообщает своим клиентам об открытии представительства…</p>
+              <a class="news__link" href="https://terem-saratov.ru/novosti/novost-2.html">Подробнее</a>
+            </article>
+
+            <article class="news__item">
+              <h3 class="news__title">
+                <a href="https://terem-saratov.ru/novosti/neveroyatno-vyigodnyie-czenyi.html">Внимание, мошенники!</a>
+              </h3>
+              <p class="news__text">Участились случаи обращения к нам обеспокоенных граждан. Ряд людей уже заключили договор с мошенниками…</p>
+              <a class="news__link" href="https://terem-saratov.ru/novosti/neveroyatno-vyigodnyie-czenyi.html">Подробнее</a>
+            </article>
+
+            <article class="news__item">
+              <h3 class="news__title">
+                <a href="https://terem-saratov.ru/novosti/stroitelstvo-kirpichnyix-domov.html">Строительство кирпичных домов</a>
+              </h3>
+              <!-- Исправлена опечатка: было «дом по готову или индивидуальному…» (аудит №5) -->
+              <p class="news__text">Теперь вы можете быть уверены в своем доме! Мы построим для вас любой кирпичный дом по готовому или индивидуальному проекту…</p>
+              <a class="news__link" href="https://terem-saratov.ru/novosti/stroitelstvo-kirpichnyix-domov.html">Подробнее</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEO-ТЕКСТ =====================
+       Бывший H1 перенесён вверх страницы (см. начало <main>), здесь он корректно стал H2,
+       его подзаголовки — H3. Капс не используется. -->
+  <section class="section section--seo">
+    <div class="container container--narrow">
+      <h2 class="section__title section__title--center">Строительство домов под ключ в Саратове: надежно, выгодно, с гарантией качества</h2>
+
+      <div class="seo-text">
+        <p>Мечта о собственном загородном доме становится реальностью, когда за дело берутся профессионалы. Строительство домов под ключ в Саратове — это комплексное решение, которое избавляет заказчика от множества хлопот: поиска подрядчиков, закупки материалов и контроля каждого этапа. Все, от разработки проектов загородных домов до финальной отделки, берет на себя одна компания, гарантируя высокое качество и соблюдение сроков.</p>
+
+        <h3>Проекты и цены: как формируется стоимость строительства дома</h3>
+        <p>Один из главных вопросов, который волнует каждого будущего домовладельца, — цена строительства дома. Она складывается из множества факторов: выбранного проекта, используемых материалов, этажности, типа фундамента и уровня отделки.</p>
+        <p>На рынке представлен широкий выбор решений на любой бюджет:</p>
+        <ul>
+          <li><strong>Каркасные дома:</strong> экономичный и быстровозводимый вариант. Легкая конструкция не требует массивного фундамента, а высокие теплоизоляционные свойства позволяют существенно экономить на отоплении.</li>
+          <li><strong>Дома из бруса:</strong> экологичное и эстетичное решение. Стоимость строительства зависит от типа бруса (профилированный, клееный) и его сечения.</li>
+          <li><strong>Кирпичные дома:</strong> наиболее надежный и долговечный вариант. Однако строительство из кирпича — более трудоемкий процесс, что отражается на конечной цене строительства дома.</li>
+        </ul>
+        <p>Точная цена строительства дома определяется индивидуально в смете после выбора проекта и согласования всех деталей.</p>
+
+        <h3>Почему стоит выбрать строительство «под ключ» в Саратове</h3>
+        <p>Обращаясь за строительством домов под ключ в Саратове, вы получаете целый ряд преимуществ. Вам не нужно разбираться в тонкостях технологий или искать бригады для каждого вида работ. Профессиональная компания предлагает полный цикл услуг: от геодезических изысканий на участке и разработки индивидуальных проектов загородных домов до прокладки инженерных коммуникаций, внутренней отделки и благоустройства территории.</p>
+        <p>Многие компании имеют в своем портфолио как типовые проекты домов, так и готовы разработать уникальное решение с учетом всех пожеланий заказчика и особенностей рельефа участка. Комплексный подход гарантирует, что каждый этап строительства будет выполнен квалифицированными специалистами, а вы получите готовый к проживанию дом без лишних нервов и переплат.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ПАРТНЁРЫ =====================
+       Исправлены кривые alt (было «Loko», «evropabank», пустые — аудит №14). -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section__title section__title--center">Наши официальные партнёры</h2>
+      <ul class="partners">
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/vtb.jpg.webp" alt="ВТБ" loading="lazy"></li>
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/sber.jpg.webp" alt="Сбербанк" loading="lazy"></li>
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/ros.jpg.webp" alt="Россельхозбанк" loading="lazy"></li>
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/dom.jpg.webp" alt="ДОМ.РФ" loading="lazy"></li>
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/rgs.jpg.webp" alt="Росгосстрах (РГС)" loading="lazy"></li>
+        <li class="partners__item"><img src="https://terem-saratov.ru/upload/images/ygoriya.jpg.webp" alt="Югория" loading="lazy"></li>
+      </ul>
+      <p class="section__cta">
+        <a class="btn btn--outline btn--lg" href="https://terem-saratov.ru/uslugi/kreditovanie-i-straxovanie.html">Узнать подробнее</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== ФОТОГРАФИИ ОБЪЕКТОВ =====================
+       Опечатка «Смотреь» → «Смотреть»; у всех фото осмысленный alt (было пусто, аудит №8/14).
+       Лайтбокс подключается автоматически (см. main.js); без JS ссылки открываются как обычные. -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="photo-grid">
+        <div class="photo-grid__title">
+          <h2 class="section__title section__title--flush">Фотографии наших объектов</h2>
+        </div>
+
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/264/900x690/svai.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/264/300x280/svai.jpg.webp" alt="Монтаж свай на участке" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/23/900x690/47.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/23/300x280/47.jpg.webp" alt="Дом из бруса, проект «Норвежский»" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/207/900x690/b-3x4-9.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/207/300x280/b-3x4-9.jpg.webp" alt="Баня 3×4, проект «Классик»" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/291/900x690/5.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/291/300x280/5.jpg.webp" alt="Построенный объект компании «Терем»" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/292/900x690/1.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/292/300x280/1.jpg.webp" alt="Загородный дом под ключ" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/268/900x690/whatsapp-image-2022-08-25-at-112836-(2.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/268/300x280/whatsapp-image-2022-08-25-at-112836-(2.jpg.webp" alt="Строительство дома из бруса" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/264/900x690/svai1.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/264/300x280/svai1.jpg.webp" alt="Свайное поле — работы на объекте" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/207/900x690/b-3x4-6.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/207/300x280/b-3x4-6.jpg.webp" alt="Баня 3×4 — готовый объект" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/23/900x690/10.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/23/300x280/10.jpg.webp" alt="Дом из клееного бруса" loading="lazy">
+        </a>
+        <a class="photo-grid__item" href="https://terem-saratov.ru/assets/images/resources/291/900x690/6.jpg" data-gallery>
+          <img src="https://terem-saratov.ru/assets/images/resources/291/300x280/6.jpg.webp" alt="Объект компании «Терем»" loading="lazy">
+        </a>
+        <!-- [MODX] alt-тексты уточнить по фактическому содержимому фото при натяжке -->
+
+        <a class="photo-grid__all" href="https://terem-saratov.ru/foto/">
+          <span>Смотреть все фото</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ =====================
+       Заголовок без капса (был «ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ»), нативные <details> — работают без JS. -->
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section__title">Часто задаваемые вопросы</h2>
+
+      <div class="faq">
+        <details>
+          <summary>Какие виды домов вы строите?</summary>
+          <div class="faq__body">
+            <p>Мы строим дома из различных материалов на любой вкус и бюджет:</p>
+            <ul>
+              <li>Каркасные дома — экономичный и быстровозводимый вариант, не требующий массивного фундамента.</li>
+              <li>Дома из бруса — экологичное и эстетичное решение с особым микроклиматом натуральной древесины.</li>
+              <li>Кирпичные дома — наиболее надежный и долговечный вариант, срок службы которого достигает 120–150 лет.</li>
+              <li>Дома из газобетона — легкий и теплый материал, обеспечивающий комфортный микроклимат.</li>
+              <li>Дачные дома — компактные и уютные строения для сезонного или постоянного проживания.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Что значит «строительство домов под ключ»?</summary>
+          <div class="faq__body">
+            <p>Строительство под ключ — это комплексное решение, которое избавляет заказчика от множества хлопот. Мы берем на себя все этапы: от геодезических изысканий на участке и разработки проекта до прокладки инженерных коммуникаций, внутренней отделки и благоустройства территории.</p>
+            <p>Вам не нужно искать отдельных подрядчиков, закупать материалы и контролировать каждый этап — вы получаете готовый к проживанию дом без лишних нервов и затрат времени.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как формируется цена строительства дома?</summary>
+          <div class="faq__body">
+            <p>Стоимость строительства складывается из множества факторов:</p>
+            <ul>
+              <li>выбранного проекта (типовой или индивидуальный);</li>
+              <li>используемых материалов (каркас, брус, кирпич, газобетон);</li>
+              <li>этажности дома;</li>
+              <li>типа фундамента;</li>
+              <li>уровня внутренней и наружной отделки.</li>
+            </ul>
+            <p>Точная цена определяется индивидуально в смете после выбора проекта и согласования всех деталей.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>В чем преимущества каркасных домов?</summary>
+          <div class="faq__body">
+            <p>Каркасные дома выбирают за:</p>
+            <ul>
+              <li>экономию бюджета — доступная стоимость материалов и работ;</li>
+              <li>скорость возведения — дом можно построить за один сезон;</li>
+              <li>энергоэффективность — современные утеплители обеспечивают комфортный микроклимат в любое время года;</li>
+              <li>долговечность — при соблюдении технологии каркасное строение прослужит не один десяток лет.</li>
+            </ul>
+            <p>Мы предлагаем каркасные дома как для сезонного, так и для круглогодичного проживания.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Почему стоит выбрать дом из бруса?</summary>
+          <div class="faq__body">
+            <p>Дома из бруса — это идеальный баланс между традициями и инновациями:</p>
+            <ul>
+              <li>экологичность и здоровый микроклимат — дерево «дышит», создавая комфортную атмосферу;</li>
+              <li>экономия на отделке — ровная поверхность бруса не требует дополнительной облицовки;</li>
+              <li>высокая скорость возведения — заводская точность элементов ускоряет монтаж;</li>
+              <li>долговечность и прочность — строение прослужит несколько десятилетий.</li>
+            </ul>
+            <p>Особого внимания заслуживают дома из клееного бруса — этот материал не дает усадки, не трескается и позволяет сразу приступать к отделке.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Какие преимущества у кирпичных домов?</summary>
+          <div class="faq__body">
+            <p>Кирпич по праву считается одним из самых надежных материалов:</p>
+            <ul>
+              <li>прочность и надежность — стены выдерживают значительные нагрузки;</li>
+              <li>отличная тепло- и звукоизоляция — затраты на отопление значительно ниже;</li>
+              <li>долговечность — срок службы составляет 120–150 лет;</li>
+              <li>устойчивость фасада к механическим воздействиям и атмосферным осадкам;</li>
+              <li>благоприятный микроклимат — кирпич «дышит», регулируя влажность;</li>
+              <li>высокая пожарная и экологическая безопасность.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Вы строите бани?</summary>
+          <div class="faq__body">
+            <p>Да, мы занимаемся строительством бань в Саратове и области под ключ.</p>
+            <p>Мы строим:</p>
+            <ul>
+              <li>бани из бруса — классика с уникальными целебными свойствами древесины;</li>
+              <li>каркасные бани — современное и экономичное решение с отличным сохранением тепла;</li>
+              <li>готовые бани — монтаж возможен уже через 2 недели после заключения договора.</li>
+            </ul>
+            <p>Баня под ключ — это экономия вашего времени и средств: мы берем на себя все этапы — от выбора плана до установки котла и внутренней отделки.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Можно ли построить дом по индивидуальному проекту?</summary>
+          <div class="faq__body">
+            <p>Да. Мы предлагаем как готовые типовые проекты, так и разработку индивидуальных решений с учетом всех ваших пожеланий и особенностей рельефа участка.</p>
+            <p>Вы сами определяете размеры, этажность и конструктивные особенности будущего жилища — наши специалисты воплощают ваши идеи в жизнь с учетом всех строительных норм.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как заказать строительство?</summary>
+          <div class="faq__body">
+            <p>Чтобы заказать строительство, достаточно:</p>
+            <ul>
+              <li>связаться с нами по телефону или через форму на сайте;</li>
+              <li>выбрать проект — типовой из каталога или разработать индивидуальный;</li>
+              <li>согласовать детали и получить точную смету;</li>
+              <li>заключить договор — и мы приступаем к работе.</li>
+            </ul>
+            <p>Наши специалисты сопровождают вас на всех этапах строительства и гарантируют качество выполненных работ.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== ПОДВАЛ =====================
+     Правила для всех разделов: серый фон #F5F5F5, 3 колонки → 1 на мобиле,
+     политика и карта сайта, соцсети с aria-label, один рабочий tel:-адрес
+     (бывший tel:88452577-567 в подвале был мусорным — исправлен). -->
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__copy">
+      <p>© <span>«Терем»</span> 2011–2026 | Создан в студии <a href="http://site-creative.ru/" target="_blank" rel="noopener">Site-Creative.RU</a></p>
+      <!-- Убрали target="_blank" у политики: аудит №13 — открытие в новой вкладке без предупреждения -->
+      <p><a href="https://terem-saratov.ru/politika-v-otnoshenii-obrabotki-personalnyix-dannyix/">Политика в отношении обработки персональных данных</a></p>
+      <p><a href="https://terem-saratov.ru/sitemap/">Карта сайта</a></p>
+    </div>
+
+    <div class="site-footer__contacts">
+      <p class="site-footer__row">
+        <svg class="icon" aria-hidden="true"><use href="#i-marker"></use></svg>
+        <span>г. Саратов, ул. Университетская, 65/73</span>
+      </p>
+      <p class="site-footer__row">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+        <span>Пн–Пт: 10:00–18:00, Сб: 10:00–14:00, Вс — выходной</span>
+      </p>
+      <p class="site-footer__row site-footer__row--phone">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <a href="tel:+78452601771">+7 (8452) 601-771</a>
+      </p>
+      <ul class="socials">
+        <li>
+          <a href="https://vk.com/teremsar" target="_blank" rel="noopener" aria-label="Строительная компания «Терем» во ВКонтакте">
+            <svg class="icon" aria-hidden="true"><use href="#i-vk"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://ok.ru/profile/574784933869" target="_blank" rel="noopener" aria-label="Строительная компания «Терем» в Одноклассниках">
+            <svg class="icon" aria-hidden="true"><use href="#i-ok"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/+79873675604" target="_blank" rel="noopener" aria-label="Строительная компания «Терем» в Telegram">
+            <svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__slogan">
+      <p>Изображения не отображают информацию о применяемых отделочных материалах.</p>
+      <p>Сайт не является публичной офертой.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== ПЛАВАЮЩИЕ ДЕЙСТВИЯ =====================
+     На десктопе — круглые кнопки справа (как сейчас, но с aria-label и без агрессивной пульсации
+     при prefers-reduced-motion); на мобиле — нижняя панель на всю ширину,
+     которая больше не перекрывает текст (аудит №3 мобильной версии). -->
+<div class="fab" aria-label="Быстрые действия">
+  <a class="fab__btn fab__btn--call" href="tel:+79873675604" aria-label="Позвонить: +7 (987) 367-56-04">
+    <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+    <span class="fab__label">Позвонить</span>
+  </a>
+  <!-- [КЛИЕНТ] ссылка на мессенджер MAX — оставлена с текущего сайта -->
+  <a class="fab__btn fab__btn--max" href="https://max.ru/u/f9LHodD0cOLgp78qvy2vxlKIA8rBwylTxh3Lhkd48F4JUJqmEoVTuA-t3QU"
+     target="_blank" rel="noopener" aria-label="Написать в MAX">
+    <span aria-hidden="true" class="fab__max-text">MAX</span>
+    <span class="fab__label">Написать</span>
+  </a>
+</div>
+
+<button type="button" id="go-to-top" class="go-to-top" aria-label="Наверх" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+</button>
+
+<!-- ============================================================
+     МОДАЛЬНЫЕ ОКНА
+     Общие правила для всех разделов: открывается любым элементом
+     с data-modal-open="id-модалки", закрывается — data-modal-close / ESC / клик по фону.
+     ============================================================ -->
+
+<!-- ===== Форма «Заказать звонок» =====
+     Сохранены поля и логика AjaxForm: honeypot surname, скрытый af_action. -->
+<div class="modal" id="callback-modal" role="dialog" aria-modal="true" aria-labelledby="callback-title" hidden>
+  <div class="modal__dialog">
+    <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <h2 class="modal__title" id="callback-title">Заказать звонок</h2>
+    <!-- Исправлена опечатка: было «Оставье» (аудит №5) -->
+    <p class="modal__lead">Оставьте свои контактные данные, и мы вам перезвоним.</p>
+
+    <!--
+      [MODX] AjaxForm: <form method="post" class="ajax_form"> + подключить сниппет [[!AjaxForm]] —
+      он сгенерирует корректное значение af_action и обработку отправки.
+      data-demo: в статическом прототипе JS показывает сообщение об успехе вместо отправки;
+      на MODX атрибут data-demo убрать.
+    -->
+    <form method="post" class="form" data-demo novalidate>
+      <!-- Honeypot (антиспам, как на текущем сайте): скрыт от людей и скринридеров,
+           значение ловится на сервере. aria-hidden + tabindex=-1, чтобы не ломать навигацию. -->
+      <input class="form__honeypot" type="text" name="surname" value=""
+             placeholder="Ваша фамилия" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="form__row form__row--2">
+        <div class="form__field">
+          <label class="visually-hidden" for="callback-name">Ваше имя</label>
+          <input class="form__input" type="text" id="callback-name" name="name" placeholder="Ваше имя*" required>
+        </div>
+        <!-- Было type="phone" (невалидный тип) и id="af_email" — исправлено на tel и корректный id -->
+        <div class="form__field">
+          <label class="visually-hidden" for="callback-phone">Ваш телефон</label>
+          <input class="form__input" type="tel" id="callback-phone" name="phone" placeholder="Ваш телефон*" required>
+        </div>
+      </div>
+
+      <div class="form__field">
+        <label class="visually-hidden" for="callback-message">Ваше сообщение</label>
+        <textarea class="form__input" id="callback-message" name="message" rows="4" placeholder="Ваше сообщение"></textarea>
+      </div>
+
+      <!-- Чекбокс согласия: label for и id СОВПАДАЮТ (раньше for="check-policy", id="check-policy1" — клик не работал, аудит №10) -->
+      <div class="form__consent">
+        <input type="checkbox" id="consent-callback" name="consent" required>
+        <label for="consent-callback">
+          Я согласен с <a href="https://terem-saratov.ru/politika-v-otnoshenii-obrabotki-personalnyix-dannyix/">условиями обработки персональных данных</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block">Заказать</button>
+
+      <p class="form__success" hidden role="status">Спасибо! Заявка отправлена — мы перезвоним вам в рабочее время.</p>
+
+      <!-- [MODX] AjaxForm подставит своё значение; это заглушка для статики -->
+      <input type="hidden" name="af_action" value="1bf567febe70b8e9917cfd716678ed3f">
+    </form>
+  </div>
+</div>
+
+<!-- ===== Форма «Бесплатная консультация» (используется на внутренних страницах) ===== -->
+<div class="modal" id="consultation-modal" role="dialog" aria-modal="true" aria-labelledby="consultation-title" hidden>
+  <div class="modal__dialog">
+    <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <h2 class="modal__title" id="consultation-title">Бесплатная консультация</h2>
+
+    <!--
+      [MODX] триггеры на других страницах: любой элемент с data-modal-open="consultation-modal".
+      Поля сохранены: honeypot surname, имя, e-mail, «Модель дома», af_action.
+    -->
+    <form method="post" class="form" data-demo novalidate>
+      <input class="form__honeypot" type="text" name="surname" value=""
+             placeholder="Ваша фамилия" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="form__field">
+        <label class="visually-hidden" for="consult-name">Ваше имя</label>
+        <input class="form__input" type="text" id="consult-name" name="name" placeholder="Ваше имя*" required>
+      </div>
+      <div class="form__field">
+        <label class="visually-hidden" for="consult-email">Ваш e-mail</label>
+        <input class="form__input" type="email" id="consult-email" name="e-mail" placeholder="Ваш e-mail*" required>
+      </div>
+      <div class="form__field">
+        <label class="visually-hidden" for="consult-message">Модель дома</label>
+        <textarea class="form__input" id="consult-message" name="message" rows="4" placeholder="Модель дома*" required></textarea>
+      </div>
+
+      <!-- В оригинале здесь была только подпись без чекбокса — добавлено рабочее согласие -->
+      <div class="form__consent">
+        <input type="checkbox" id="consent-consult" name="consent" required>
+        <label for="consent-consult">
+          Я согласен с <a href="https://terem-saratov.ru/politika-v-otnoshenii-obrabotki-personalnyix-dannyix/">условиями обработки персональных данных</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block">Отправить</button>
+      <p class="form__success" hidden role="status">Спасибо! Заявка отправлена — мы скоро свяжемся с вами.</p>
+
+      <input type="hidden" name="af_action" value="1e4dd946a0a76d869653dc874635d476">
+    </form>
+  </div>
+</div>
+
+<!-- ===== Поиск по сайту (msearch2) ===== -->
+<div class="modal modal--search" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="modal__dialog">
+    <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <h2 class="modal__title" id="search-title">Поиск по сайту</h2>
+
+    <!--
+      [MODX] msearch2: форма с классом msearch2 и action на страницу результатов.
+      action заменить на [[~[[++msearch2.page]]]] (или оставить текущий адрес результатов).
+      Скрипты msearch2 (подсказки и т.п.) подключаются в шаблоне — здесь только разметка.
+    -->
+    <form method="get" action="https://terem-saratov.ru/%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B/rezultatyi-poiska.html"
+          class="form msearch2" id="mse2_form" data-demo>
+      <label class="visually-hidden" for="search-query">Поиск по сайту</label>
+      <input class="form__input" type="search" id="search-query" name="query" placeholder="Поиск на сайту" autocomplete="off">
+      <button type="submit" class="btn btn--primary btn--block">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        Найти
+      </button>
+      <p class="form__success" hidden role="status">Поиск работает после подключения msearch2 в MODX.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Квиз «Заказать расчёт» (5 шагов) =====
+     Сохранена логика: 4 вопроса + форма контактов, скрытые поля quiz_answer_1..4 и af_action.
+     Добавлено: чекбокс согласия на обработку ПДн со ссылкой на политику (аудит №10),
+     явная кнопка закрытия, «м²» вместо «м2» (аудит №5), прогресс и aria-label. -->
+<div class="modal modal--quiz" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-title" hidden>
+  <div class="modal__dialog">
+    <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz__progress">
+        <span class="quiz__step-label" id="quiz-step-label" role="status">Вопрос 1 из 4</span>
+        <div class="quiz__bar" aria-hidden="true"><span class="quiz__bar-fill" id="quiz-bar-fill"></span></div>
+      </div>
+
+      <!-- Шаг 1 -->
+      <fieldset class="quiz__step" data-step="1">
+        <legend class="quiz__question" id="quiz-title">Строительство какого объекта вас интересует?</legend>
+        <div class="quiz__options">
+          <label class="quiz__option"><input type="radio" name="step1" value="Баня"> <span>Баня</span></label>
+          <label class="quiz__option"><input type="radio" name="step1" value="Дачный дом"> <span>Дачный дом</span></label>
+          <label class="quiz__option"><input type="radio" name="step1" value="Дома для постоянного проживания"> <span>Дома для постоянного проживания</span></label>
+          <label class="quiz__option"><input type="radio" name="step1" value="Дома по индивидуальному проекту"> <span>Дома по индивидуальному проекту</span></label>
+          <label class="quiz__option quiz__option--custom">
+            <input type="radio" name="step1" value="Свой вариант" data-custom>
+            <span>Напишу свой вариант</span>
+            <input type="text" class="form__input quiz__custom-input" placeholder="Введите свой вариант" hidden aria-label="Свой вариант объекта">
+          </label>
+        </div>
+        <div class="quiz__nav">
+          <button type="button" class="btn btn--primary" data-quiz-next disabled>Далее</button>
+        </div>
+      </fieldset>
+
+      <!-- Шаг 2 («м2» → «м²») -->
+      <fieldset class="quiz__step" data-step="2" hidden>
+        <legend class="quiz__question">Какую площадь объекта вы рассматриваете?</legend>
+        <div class="quiz__options">
+          <label class="quiz__option"><input type="radio" name="step2" value="До 50 м²"> <span>До 50 м²</span></label>
+          <label class="quiz__option"><input type="radio" name="step2" value="От 50 м² до 70 м²"> <span>От 50 м² до 70 м²</span></label>
+          <label class="quiz__option"><input type="radio" name="step2" value="От 70 м² до 100 м²"> <span>От 70 м² до 100 м²</span></label>
+          <label class="quiz__option"><input type="radio" name="step2" value="От 100 м² до 150 м²"> <span>От 100 м² до 150 м²</span></label>
+          <label class="quiz__option"><input type="radio" name="step2" value="Более 150 м²"> <span>Более 150 м²</span></label>
+        </div>
+        <div class="quiz__nav">
+          <button type="button" class="btn btn--outline" data-quiz-prev>Назад</button>
+          <button type="button" class="btn btn--primary" data-quiz-next disabled>Далее</button>
+        </div>
+      </fieldset>
+
+      <!-- Шаг 3 -->
+      <fieldset class="quiz__step" data-step="3" hidden>
+        <legend class="quiz__question">Какой бюджет планируется?</legend>
+        <div class="quiz__options">
+          <label class="quiz__option"><input type="radio" name="step3" value="От 700 000 до 1 500 000 руб."> <span>От 700 000 до 1 500 000 руб.</span></label>
+          <label class="quiz__option"><input type="radio" name="step3" value="От 1 500 000 до 2 500 000 руб."> <span>От 1 500 000 до 2 500 000 руб.</span></label>
+          <label class="quiz__option"><input type="radio" name="step3" value="От 2 500 000 до 4 000 000 руб."> <span>От 2 500 000 до 4 000 000 руб.</span></label>
+          <label class="quiz__option"><input type="radio" name="step3" value="От 4 000 000 руб. и выше"> <span>От 4 000 000 руб. и выше</span></label>
+          <label class="quiz__option"><input type="radio" name="step3" value="Не имеет значения"> <span>Не имеет значения</span></label>
+        </div>
+        <div class="quiz__nav">
+          <button type="button" class="btn btn--outline" data-quiz-prev>Назад</button>
+          <button type="button" class="btn btn--primary" data-quiz-next disabled>Далее</button>
+        </div>
+      </fieldset>
+
+      <!-- Шаг 4 -->
+      <fieldset class="quiz__step" data-step="4" hidden>
+        <legend class="quiz__question">Какой материал для объекта?</legend>
+        <div class="quiz__options">
+          <label class="quiz__option"><input type="radio" name="step4" value="Каркасный"> <span>Каркасный</span></label>
+          <label class="quiz__option"><input type="radio" name="step4" value="Клееный брус"> <span>Клееный брус</span></label>
+          <label class="quiz__option"><input type="radio" name="step4" value="Каменный"> <span>Каменный</span></label>
+        </div>
+        <div class="quiz__nav">
+          <button type="button" class="btn btn--outline" data-quiz-prev>Назад</button>
+          <button type="button" class="btn btn--primary" data-quiz-next disabled>Далее</button>
+        </div>
+      </fieldset>
+
+      <!-- Шаг 5: форма контактов -->
+      <div class="quiz__step quiz__step--form" data-step="5" hidden>
+        <h3 class="quiz__question">Ваш расчёт готов! Укажите ваши данные</h3>
+
+        <!--
+          [MODX] AjaxForm: подключить [[!AjaxForm]], он валидирует и отправит форму,
+          включая скрытые поля quiz_answer_1..4 и af_action.
+          data-demo — режим статического прототипа (на MODX удалить).
+        -->
+        <form method="post" class="form" id="quiz-form" data-demo novalidate>
+          <!-- Скрытые поля с ответами квиза — заполняются JS (main.js, блок «Квиз») -->
+          <input type="hidden" name="quiz_answer_1" id="quiz-answer-1" value="">
+          <input type="hidden" name="quiz_answer_2" id="quiz-answer-2" value="">
+          <input type="hidden" name="quiz_answer_3" id="quiz-answer-3" value="">
+          <input type="hidden" name="quiz_answer_4" id="quiz-answer-4" value="">
+
+          <div class="form__field">
+            <label class="visually-hidden" for="quiz-name">Ваше имя</label>
+            <input class="form__input" type="text" id="quiz-name" name="name" placeholder="Ваше имя*" required>
+          </div>
+          <div class="form__field">
+            <label class="visually-hidden" for="quiz-phone">Телефон</label>
+            <input class="form__input" type="tel" id="quiz-phone" name="phone" placeholder="Телефон*" required>
+          </div>
+          <div class="form__field">
+            <label class="visually-hidden" for="quiz-email">E-mail</label>
+            <input class="form__input" type="email" id="quiz-email" name="email" placeholder="E-mail">
+          </div>
+          <div class="form__field">
+            <label class="visually-hidden" for="quiz-comment">Комментарий</label>
+            <textarea class="form__input" id="quiz-comment" name="comment" rows="3" placeholder="Комментарий"></textarea>
+          </div>
+
+          <!-- Согласие на обработку ПДн (добавлено по итогам аудита, п.10) -->
+          <div class="form__consent">
+            <input type="checkbox" id="consent-quiz" name="consent" required>
+            <label for="consent-quiz">
+              Я согласен с <a href="https://terem-saratov.ru/politika-v-otnoshenii-obrabotki-personalnyix-dannyix/">условиями обработки персональных данных</a>
+            </label>
+          </div>
+
+          <div class="quiz__nav">
+            <button type="button" class="btn btn--outline" data-quiz-prev>Назад</button>
+            <button type="submit" class="btn btn--primary">Отправить</button>
+          </div>
+
+          <p class="form__success" hidden role="status">Спасибо! Расчёт отправлен — мы свяжемся с вами в ближайшее время.</p>
+
+          <input type="hidden" name="af_action" value="ce1cdb42103ff95b9b571821d7360a64">
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/js/main.js" defer></script>
+</body>
+</html>
