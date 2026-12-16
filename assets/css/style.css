@@ -619,15 +619,16 @@ ul { margin: 0; }
   object-fit: cover;
 }
 
-/* Затемнение под текстом — контраст белого текста (аудит №5) */
+/* Затемнение под текстом — контраст белого текста (аудит №5);
+   справа сходит в ноль раньше, чтобы дом оставался светлым */
 .hero__scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(0, 0, 0, 0.45) 45%,
-    rgba(0, 0, 0, 0.12) 78%,
-    rgba(0, 0, 0, 0) 100%);
+    rgba(0, 0, 0, 0.60) 0%,
+    rgba(0, 0, 0, 0.40) 32%,
+    rgba(0, 0, 0, 0.10) 52%,
+    rgba(0, 0, 0, 0) 68%);
 }
 
 /* Слайд «Семейная ипотека»: светлое фото → светлый скрим + тёмный текст
@@ -890,6 +891,7 @@ ul { margin: 0; }
 
 .promo__media {
   position: relative;
+  overflow: hidden;
 }
 .promo__media img {
   display: block;
@@ -1257,6 +1259,7 @@ ul { margin: 0; }
   text-decoration: underline;
 }
 .site-footer__copy a:hover { color: var(--color-primary); }
+.site-footer__nowrap { white-space: nowrap; }
 
 .site-footer__contacts {
   display: flex;
@@ -1315,10 +1318,15 @@ ul { margin: 0; }
 
 @media (min-width: 768px) {
   .site-footer__grid {
-    grid-template-columns: 1.1fr 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 0.9fr;
     gap: 32px;
   }
   .site-footer__slogan { text-align: right; }
+}
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.3fr 1fr 0.85fr;
+  }
 }
 
 /* ========================= 15. ПЛАВАЮЩИЕ ДЕЙСТВИЯ ========================= */
