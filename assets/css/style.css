@@ -254,16 +254,19 @@ ul { margin: 0; }
   display: inline-flex;
   align-items: center;
   margin-right: auto;
-  padding: 5px 9px;
-  background: var(--color-primary);   /* фирменная плашка логотипа */
+  padding: 6px 0;
+  /* Плашки-фона больше не нужно: красный прямоугольник — часть самого SVG */
+  background: transparent;
   border-radius: 4px;
   line-height: 0;
 }
-.logo img {
+.logo > svg {
+  display: block;
   height: 40px;
   width: auto;
+  aspect-ratio: 246 / 132;   /* пропорции символа #logo-terem */
 }
-.logo:hover { background: var(--color-primary-dark); }
+.logo:hover { opacity: .88; }
 
 .header__contacts {
   display: none;               /* до 1024px контакты живут внутри мобильного меню */
@@ -429,7 +432,7 @@ ul { margin: 0; }
 /* --- Десктоп: строка меню --- */
 @media (min-width: 1024px) {
   .header__row { min-height: 66px; }
-  .logo img { height: 46px; }
+  .logo > svg { height: 48px; }
 
   .header__contacts { display: flex; }
   .header__call,
@@ -1722,5 +1725,5 @@ textarea.form__input {
 
 /* Меню на очень узких экранах не переполняет панель */
 @media (max-width: 359px) {
-  .logo img { height: 34px; }
+  .logo > svg { height: 34px; }
 }
